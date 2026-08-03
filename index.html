@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOOD HOPE SACCO Ltd — Moyo District, Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B4332;
+    --forest-mid: #2D6A4F;
+    --sage: #52796F;
+    --gold: #C9A227;
+    --gold-light: #E8C95A;
+    --cream: #FAF7EF;
+    --parchment: #F0EAD6;
+    --charcoal: #1A1F2E;
+    --text: #2C3333;
+    --muted: #6B7280;
+    --mint: #D8F3DC;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── GRAIN TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── DIVIDER ── */
+  .grain-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 3rem;
+    width: fit-content;
+  }
+  .grain-divider span {
+    display: flex;
+    gap: 5px;
+  }
+  .grain-divider .seed {
+    width: 8px; height: 14px;
+    background: var(--gold);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(-15deg);
+    opacity: 0.85;
+  }
+  .grain-divider .seed:nth-child(2) { transform: rotate(0deg); opacity: 1; width: 10px; height: 17px; }
+  .grain-divider .seed:nth-child(3) { transform: rotate(15deg); opacity: 0.85; }
+  .grain-divider .line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(27, 67, 50, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,162,39,0.25);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 16px;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .nav-name span { color: var(--gold-light); font-size: 11px; font-weight: 400; display: block; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--forest) !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span { width: 24px; height: 2px; background: white; display: block; transition: 0.3s; }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--forest);
+    padding: 20px 5%;
+    z-index: 999;
+    border-bottom: 2px solid var(--gold);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block;
+    padding: 12px 0;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-menu a:last-child { border-bottom: none; color: var(--gold); font-weight: 600; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--forest) 0%, #0D2818 55%, #1B3A2D 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 600px 600px at 80% 50%, rgba(201,162,39,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 10% 80%, rgba(82,121,111,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Decorative circle */
+  .hero-circle {
+    position: absolute;
+    right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 580px; height: 580px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,39,0.12);
+    pointer-events: none;
+  }
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,39,0.08);
+  }
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,39,0.06);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    max-width: 720px;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    margin-bottom: 44px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--forest);
+    padding: 15px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,162,39,0.3); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-light { background: var(--cream); }
+  .section-parchment { background: var(--parchment); }
+  .section-forest { background: var(--forest); }
+  .section-charcoal { background: var(--charcoal); }
+
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--charcoal);
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-title.light { color: var(--white); }
+
+  .section-subtitle {
+    font-size: 16px; color: var(--muted);
+    text-align: center; max-width: 560px;
+    margin: 0 auto 52px;
+    line-height: 1.7;
+  }
+  .section-subtitle.light { color: rgba(255,255,255,0.65); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card-main {
+    background: var(--forest);
+    border-radius: 8px;
+    padding: 44px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card-main::before {
+    content: 'GH';
+    position: absolute;
+    right: -20px; bottom: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .about-card-main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+    color: var(--gold-light);
+  }
+  .about-card-main p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .about-badge {
+    position: absolute;
+    right: -20px; bottom: -20px;
+    width: 110px; height: 110px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--forest);
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .about-badge .year { font-size: 22px; font-family: 'Playfair Display', serif; line-height: 1; }
+  .about-badge .label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .about-content {}
+  .about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .about-content p {
+    font-size: 15px; line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .about-values {
+    margin-top: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .value-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .value-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--mint);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .value-text strong { display: block; font-size: 14px; color: var(--charcoal); margin-bottom: 2px; }
+  .value-text span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 36px 28px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--forest), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--forest), var(--forest-mid));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 14px; line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .service-rate {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--forest);
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── WHO WE SERVE ── */
+  .serve-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .serve-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,162,39,0.2);
+    border-radius: 8px;
+    padding: 32px 28px;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .serve-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(201,162,39,0.5);
+  }
+  .serve-icon {
+    font-size: 36px; margin-bottom: 14px;
+  }
+  .serve-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .serve-card p {
+    font-size: 14px; line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .why-item {
+    padding: 40px 32px;
+    border-right: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    background: var(--white);
+    transition: background 0.2s;
+  }
+  .why-item:hover { background: #F7FDF9; }
+  .why-item:nth-child(3n) { border-right: none; }
+  .why-item:nth-child(n+4) { border-bottom: none; }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 900;
+    color: var(--mint);
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .why-item h3 {
+    font-size: 16px; font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .why-item p {
+    font-size: 13px; line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ── HOW TO JOIN ── */
+  .join-steps {
+    display: flex;
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .join-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 48px; right: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    z-index: 0;
+  }
+  .join-step {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 64px; height: 64px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--forest);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(201,162,39,0.35);
+    flex-shrink: 0;
+  }
+  .join-step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .join-step p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── LEADERSHIP ── */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .leader-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .leader-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  }
+  .leader-avatar {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--forest), var(--forest-mid));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--gold-light);
+    margin: 0 auto 16px;
+    overflow: hidden;
+  }
+  .leader-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .leader-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .leader-role {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .leader-org {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,162,39,0.15);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .testimonial-card .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; line-height: 0.6;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .testimonial-card p {
+    font-size: 15px; font-style: italic;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-dot {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: var(--forest);
+  }
+  .author-info strong { display: block; font-size: 13px; color: white; }
+  .author-info span { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  /* ── NEWS ── */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .news-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+  .news-header {
+    padding: 24px 24px 0;
+    background: var(--forest);
+    position: relative;
+    height: 120px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-bottom: 20px;
+  }
+  .news-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--gold);
+    color: var(--forest);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .news-date { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .news-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600;
+    color: white; line-height: 1.3;
+  }
+  .news-body { padding: 20px 24px 24px; }
+  .news-body p { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+  .news-link {
+    font-size: 13px; font-weight: 600;
+    color: var(--forest);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .news-link::after { content: '→'; transition: transform 0.2s; }
+  .news-link:hover::after { transform: translateX(4px); }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+  .contact-info p {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 32px;
+  }
+  .contact-details {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .contact-item {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: var(--forest);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-item strong { display: block; font-size: 14px; color: var(--charcoal); margin-bottom: 2px; }
+  .contact-item span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 36px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--charcoal);
+    margin-bottom: 24px;
+  }
+  .form-row { margin-bottom: 18px; }
+  .form-row label {
+    display: block;
+    font-size: 12px; font-weight: 600;
+    color: var(--charcoal); letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+    border-color: var(--forest);
+  }
+  .form-row textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--forest);
+    color: white;
+    border: none; border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--forest-mid); transform: translateY(-1px); }
+
+  /* ── BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, #B8891A 100%);
+    padding: 64px 5%;
+    text-align: center;
+  }
+  .cta-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 44px);
+    color: var(--forest);
+    margin-bottom: 14px;
+  }
+  .cta-banner p {
+    font-size: 16px;
+    color: rgba(27,67,50,0.75);
+    max-width: 460px;
+    margin: 0 auto 32px;
+    line-height: 1.65;
+  }
+  .btn-dark {
+    background: var(--forest);
+    color: white;
+    padding: 15px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 64px 5% 28px;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+  .footer-brand {}
+  .footer-logo-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .footer-logo {
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 14px;
+    color: var(--forest);
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 600;
+    color: white; line-height: 1.3;
+  }
+  .footer-logo-text span { color: rgba(255,255,255,0.5); font-size: 11px; display: block; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+  .footer-brand .reg-no {
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.3px;
+  }
+
+  .footer-col h4 {
+    font-size: 12px; font-weight: 700;
+    color: white; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none; font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-social {
+    display: flex; gap: 14px;
+  }
+  .social-btn {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .social-btn:hover { background: rgba(201,162,39,0.2); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--forest);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 9998;
+    border-left: 3px solid var(--gold);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-item:nth-child(2n) { border-right: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 64px 5%; }
+    .serve-grid { grid-template-columns: 1fr; }
+    .join-steps { flex-direction: column; gap: 32px; }
+    .join-steps::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-item:nth-child(n) { border-right: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-stats { gap: 24px; }
+    .hero-circle { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">GH</div>
+    <div class="nav-name">
+      GOOD HOPE SACCO Ltd
+      <span>Moyo District, Uganda</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#who-we-serve">Community</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#join" class="nav-cta">Become a Member</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#services" onclick="closeMobile()">Our Services</a>
+  <a href="#who-we-serve" onclick="closeMobile()">Community</a>
+  <a href="#leadership" onclick="closeMobile()">Leadership</a>
+  <a href="#news" onclick="closeMobile()">News</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#join" onclick="closeMobile()">Become a Member →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circle"></div>
+
+  <div class="hero-eyebrow">Registered in Uganda · Moyo District</div>
+
+  <h1>
+    Saving Together,<br>
+    <em>Growing Together</em>
+  </h1>
+
+  <p class="hero-sub">
+    GOOD HOPE SACCO Ltd is a member-owned savings and credit cooperative serving women, youth, smallholder farmers, and agricultural graduates in Moyo District — with transparency, dignity, and shared prosperity at our core.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#join" class="btn-primary">
+      ✦ Become a Member
+    </a>
+    <a href="#services" class="btn-outline">
+      Explore Our Services
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Founded</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">UGX</div>
+      <div class="stat-label">Currency of Operations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Moyo</div>
+      <div class="stat-label">Town Council, Uganda</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Member-Owned</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-light" id="about">
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="about-card-main">
+        <h3>Our Mission</h3>
+        <p>
+          To mobilize savings and extend affordable credit to the people of Moyo District — empowering households, businesses, and farmers to build lasting financial security through a cooperative they own and trust.
+        </p>
+        <br>
+        <p>
+          Founded in 2026 by graduates of Gulu University, Makerere University, and Bukalasa Agricultural Institution, GOOD HOPE SACCO Ltd was built from a shared conviction: that Moyo deserves a cooperative that puts members first.
+        </p>
+      </div>
+      <div class="about-badge">
+        <span class="year">2026</span>
+        <span class="label">Founded</span>
+      </div>
+    </div>
+
+    <div class="about-content fade-up">
+      <h2>A Cooperative Built on Integrity and Purpose</h2>
+      <p>
+        We are not just a financial institution — we are a community. GOOD HOPE SACCO Ltd was established to provide a transparent, accessible, and people-centred alternative for savings and credit in Moyo Town Council and the wider Moyo District.
+      </p>
+      <p>
+        Every decision we make is guided by our members. Every shilling saved is safeguarded with care. Every loan extended is an investment in someone's future.
+      </p>
+
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon">🌱</div>
+          <div class="value-text">
+            <strong>Agricultural Roots</strong>
+            <span>Supporting smallholder farmers and agri-graduates with tailored financial products.</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤝</div>
+          <div class="value-text">
+            <strong>Full Transparency</strong>
+            <span>Open books, open meetings, open governance. Members see everything.</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">👑</div>
+          <div class="value-text">
+            <strong>Member Supremacy</strong>
+            <span>One member, one vote. Your voice shapes how the SACCO is run.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-parchment" id="services">
+  <p class="section-eyebrow">Financial Products</p>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle">Simple, fair, and designed for the real financial lives of people in Moyo District.</p>
+
+  <div class="grain-divider">
+    <div class="line"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line"></div>
+  </div>
+
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <h3>Savings Accounts</h3>
+      <p>Open a savings account with a low minimum deposit. Earn interest on your balance while your money stays safe, accessible, and growing.</p>
+      <span class="service-rate">✓ Competitive interest rates</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏦</div>
+      <h3>Fixed Deposits</h3>
+      <p>Lock in your savings for a fixed period and earn a higher interest rate. Ideal for members planning for a specific goal or season.</p>
+      <span class="service-rate">✓ Higher returns, guaranteed</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💳</div>
+      <h3>Loan Facilities</h3>
+      <p>Access personal, business, and agricultural loans at fair rates. Loans are processed quickly with minimal paperwork for active members.</p>
+      <span class="service-rate">✓ Fair rates · Fast approval</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🌾</div>
+      <h3>Agricultural Credit</h3>
+      <p>Seasonal loans tailored to the agricultural calendar — for inputs, equipment, and post-harvest storage, designed for smallholder farmers.</p>
+      <span class="service-rate">✓ Aligned with farming seasons</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏪</div>
+      <h3>Business Loans</h3>
+      <p>Finance your small business, shop, or enterprise in Moyo. Start small, grow steadily, with a SACCO that understands local markets.</p>
+      <span class="service-rate">✓ Flexible repayment terms</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Financial Literacy</h3>
+      <p>We run financial education workshops for members — covering budgeting, savings habits, and cooperative principles to build lasting wealth.</p>
+      <span class="service-rate">✓ Free for all members</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="section-forest" id="who-we-serve">
+  <p class="section-eyebrow">Our Community</p>
+  <h2 class="section-title light">Who We Serve</h2>
+  <p class="section-subtitle light">GOOD HOPE SACCO Ltd was built specifically for the underserved communities of Moyo District.</p>
+
+  <div class="grain-divider">
+    <div class="line" style="background: linear-gradient(90deg, transparent, rgba(201,162,39,0.4), transparent);"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line" style="background: linear-gradient(90deg, transparent, rgba(201,162,39,0.4), transparent);"></div>
+  </div>
+
+  <div class="serve-grid fade-up">
+    <div class="serve-card">
+      <div class="serve-icon">👩‍🌾</div>
+      <h3>Women</h3>
+      <p>Empowering women in Moyo with access to savings and credit — breaking financial barriers and enabling economic independence for mothers, traders, and entrepreneurs.</p>
+    </div>
+    <div class="serve-card">
+      <div class="serve-icon">🎓</div>
+      <h3>Youth</h3>
+      <p>Supporting young people as they transition from education to enterprise. We offer starter savings products and youth-friendly loans to fuel ambition and build financial discipline early.</p>
+    </div>
+    <div class="serve-card">
+      <div class="serve-icon">🌱</div>
+      <h3>Smallholder Farmers</h3>
+      <p>Moyo's farmers feed families and communities. Our agricultural loans align with planting and harvest cycles, helping farmers invest in inputs without the burden of unfair lenders.</p>
+    </div>
+    <div class="serve-card">
+      <div class="serve-icon">🏫</div>
+      <h3>Agricultural Graduates</h3>
+      <p>Young graduates from institutions like Bukalasa Agricultural College deserve a financial partner who understands agribusiness. We offer credit tailored to ventures in modern farming and agro-processing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section-light" id="why-us">
+  <p class="section-eyebrow">Why GOOD HOPE</p>
+  <h2 class="section-title">What Makes Us Different</h2>
+  <p class="section-subtitle">We are building the cooperative that Moyo has always deserved — transparent, inclusive, and member-first.</p>
+
+  <div class="grain-divider">
+    <div class="line"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line"></div>
+  </div>
+
+  <div class="why-grid fade-up">
+    <div class="why-item">
+      <span class="why-num">01</span>
+      <h3>Full Transparency</h3>
+      <p>Every financial statement is shared with all members at General Meetings. No hidden charges, no unexplained deductions — ever.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">02</span>
+      <h3>Democratic Governance</h3>
+      <p>One member, one vote. Every member participates in electing leaders and shaping policy. Your SACCO, your rules.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">03</span>
+      <h3>Educated Leadership</h3>
+      <p>Our founding team holds degrees from Gulu University, Makerere University, and Bukalasa — bringing academic rigour to cooperative management.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">04</span>
+      <h3>Affordable Credit</h3>
+      <p>Our loan rates are set to be fair and sustainable — not extractive. We exist to help members prosper, not to profit from their hardship.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">05</span>
+      <h3>Local by Design</h3>
+      <p>Based in Moyo Town Council and governed by people who live here. We understand local livelihoods, seasons, and challenges firsthand.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-num">06</span>
+      <h3>Technology Enabled</h3>
+      <p>We use a dedicated SACCO management system to track every transaction, ensuring accuracy, accountability, and member confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO JOIN -->
+<section class="section-parchment" id="join">
+  <p class="section-eyebrow">Membership</p>
+  <h2 class="section-title">How to Become a Member</h2>
+  <p class="section-subtitle">Joining GOOD HOPE SACCO Ltd is straightforward. Follow these steps to start your journey to financial security.</p>
+
+  <div class="grain-divider">
+    <div class="line"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line"></div>
+  </div>
+
+  <div class="join-steps fade-up">
+    <div class="join-step">
+      <div class="step-circle">1</div>
+      <h3>Apply</h3>
+      <p>Complete a membership application form at our office in Moyo Town Council or contact us to receive a form. Provide your National ID and two passport photos.</p>
+    </div>
+    <div class="join-step">
+      <div class="step-circle">2</div>
+      <h3>Pay Fees</h3>
+      <p>Pay the non-refundable registration fee and your initial share capital contribution. These go directly into building the cooperative's common fund.</p>
+    </div>
+    <div class="join-step">
+      <div class="step-circle">3</div>
+      <h3>Start Saving</h3>
+      <p>Make your first deposit and activate your savings account. After six months of regular saving, you become eligible to apply for your first loan.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 52px;">
+    <a href="#contact" class="btn-primary" style="margin: 0 auto;">Contact Us to Apply →</a>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section-light" id="leadership">
+  <p class="section-eyebrow">Governance</p>
+  <h2 class="section-title">Board of Directors</h2>
+  <p class="section-subtitle">Our leadership team combines academic training, agricultural expertise, and a deep commitment to the Moyo community.</p>
+
+  <div class="grain-divider">
+    <div class="line"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line"></div>
+  </div>
+
+  <div class="leadership-grid fade-up">
+    <div class="leader-card">
+      <div class="leader-avatar"><img src="data:image/jpeg;base64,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" alt="Drajuruga Simon"></div>
+      <h4>Drajuruga Simon</h4>
+      <div class="leader-role">Founder & Manager</div>
+      <div class="leader-org">Gulu University · BBA</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-avatar"><img src="data:image/jpeg;base64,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" alt="Dragule Denis"></div>
+      <h4>Dragule Denis</h4>
+      <div class="leader-role">Co-Founder & Board Member</div>
+      <div class="leader-org">Gulu University</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-avatar">MU</div>
+      <h4>Co-Founder</h4>
+      <div class="leader-role">Board Member</div>
+      <div class="leader-org">Makerere University</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-avatar">BU</div>
+      <h4>Co-Founder</h4>
+      <div class="leader-role">Board Member</div>
+      <div class="leader-org">Bukalasa Agricultural Institution</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-avatar">CO</div>
+      <h4>Co-Founder</h4>
+      <div class="leader-role">Board Member</div>
+      <div class="leader-org">Gulu University</div>
+    </div>
+    <div class="leader-card">
+      <div class="leader-avatar">CO</div>
+      <h4>Co-Founder</h4>
+      <div class="leader-role">Board Member</div>
+      <div class="leader-org">Gulu University</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-forest" id="testimonials">
+  <p class="section-eyebrow">Member Voices</p>
+  <h2 class="section-title light">What Our Community Says</h2>
+  <p class="section-subtitle light">Real stories from the people GOOD HOPE SACCO Ltd was built to serve.</p>
+
+  <div class="grain-divider">
+    <div class="line" style="background: linear-gradient(90deg, transparent, rgba(201,162,39,0.4), transparent);"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line" style="background: linear-gradient(90deg, transparent, rgba(201,162,39,0.4), transparent);"></div>
+  </div>
+
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>I finally have a savings account that I trust. The GOOD HOPE team explains everything clearly and treats us with respect. That is rare in Moyo.</p>
+      <div class="testimonial-author">
+        <div class="author-dot">A</div>
+        <div class="author-info">
+          <strong>Achan Mary</strong>
+          <span>Smallholder Farmer · Moyo District</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>As a young graduate, access to credit seemed impossible. GOOD HOPE gave me a loan to start my agro-processing business. Today I employ three people.</p>
+      <div class="testimonial-author">
+        <div class="author-dot">O</div>
+        <div class="author-info">
+          <strong>Okello James</strong>
+          <span>Agricultural Graduate · Moyo Town</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <p>What I love most is that we see the accounts at every general meeting. I know exactly where my money is. That kind of openness builds real trust.</p>
+      <div class="testimonial-author">
+        <div class="author-dot">A</div>
+        <div class="author-info">
+          <strong>Amuge Grace</strong>
+          <span>Trader · Moyo Town Council</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section-light" id="news">
+  <p class="section-eyebrow">Latest Updates</p>
+  <h2 class="section-title">News & Announcements</h2>
+  <p class="section-subtitle">Stay informed about SACCO activities, meetings, and community initiatives.</p>
+
+  <div class="grain-divider">
+    <div class="line"></div>
+    <span><div class="seed"></div><div class="seed"></div><div class="seed"></div></span>
+    <div class="line"></div>
+  </div>
+
+  <div class="news-grid fade-up">
+    <div class="news-card">
+      <div class="news-header">
+        <div class="news-tag">Milestone</div>
+        <div class="news-date">7th June 2026</div>
+        <div class="news-card-title">Inaugural General Meeting Successfully Held</div>
+      </div>
+      <div class="news-body">
+        <p>GOOD HOPE SACCO Ltd held its first General Meeting in Moyo, formally adopting the constitution, electing board officers, and launching member registration.</p>
+        <a href="#" class="news-link">Read More</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-header">
+        <div class="news-tag">Governance</div>
+        <div class="news-date">21st June 2026</div>
+        <div class="news-card-title">Special Board Meeting Resolves Key Operational Policies</div>
+      </div>
+      <div class="news-body">
+        <p>The Board met to finalise loan policies, savings interest rates, and member fee structures ahead of the SACCO's official launch to the public.</p>
+        <a href="#" class="news-link">Read More</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-header">
+        <div class="news-tag">Funding</div>
+        <div class="news-date">June 2026</div>
+        <div class="news-card-title">Ministry of Trade Funding Proposal Submitted</div>
+      </div>
+      <div class="news-body">
+        <p>GOOD HOPE SACCO Ltd has submitted a formal proposal to the Ministry of Trade, Industry and Cooperatives requesting UGX 150,000,000 in start-up support.</p>
+        <a href="#" class="news-link">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-parchment" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <p class="section-eyebrow" style="text-align:left; margin-bottom:8px;">Get in Touch</p>
+      <h2>Talk to Us.<br>We're Here for You.</h2>
+      <p>Whether you want to join, ask about our services, or learn more about cooperative membership, our team in Moyo is ready to help.</p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Office Location</strong>
+            <span>Moyo Town Council, Moyo District, Uganda</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone / WhatsApp</strong>
+            <span><a href="tel:+256776102396">+256 776 102 396</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>goodhope.sacco@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Office Hours</strong>
+            <span>Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏦</div>
+          <div>
+            <strong>Banking Partner</strong>
+            <span>Stanbic Bank, Moyo Branch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <label>Full Name</label>
+        <input type="text" id="f_name" placeholder="e.g. Akena David" />
+      </div>
+      <div class="form-row">
+        <label>Phone Number</label>
+        <input type="tel" id="f_phone" placeholder="+256 7XX XXX XXX" />
+      </div>
+      <div class="form-row">
+        <label>I'm Interested In</label>
+        <select id="f_interest">
+          <option value="">— Select One —</option>
+          <option>Becoming a Member</option>
+          <option>Savings Account</option>
+          <option>Loan Application</option>
+          <option>Fixed Deposit</option>
+          <option>Agricultural Credit</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Message</label>
+        <textarea id="f_message" placeholder="Tell us a bit about yourself or your question..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Your Future Starts with One Step</h2>
+  <p>Join GOOD HOPE SACCO Ltd today and become part of a cooperative that works for you — every day.</p>
+  <a href="#contact" class="btn-dark">Apply for Membership</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <div class="footer-logo">GH</div>
+        <div class="footer-logo-text">
+          GOOD HOPE SACCO Ltd
+          <span>Moyo District, Uganda</span>
+        </div>
+      </div>
+      <p>A member-owned savings and credit cooperative serving women, youth, smallholder farmers, and agricultural graduates in Moyo District with transparency, dignity, and shared prosperity.</p>
+      <div class="reg-no">Registered under the Cooperative Societies Act, Uganda · Moyo Town Council</div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Savings Accounts</a></li>
+        <li><a href="#services">Fixed Deposits</a></li>
+        <li><a href="#services">Personal Loans</a></li>
+        <li><a href="#services">Agricultural Credit</a></li>
+        <li><a href="#services">Business Loans</a></li>
+        <li><a href="#services">Financial Literacy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#leadership">Board of Directors</a></li>
+        <li><a href="#who-we-serve">Our Community</a></li>
+        <li><a href="#news">News & Events</a></li>
+        <li><a href="#join">Become a Member</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">📍 Moyo Town Council</a></li>
+        <li><a href="#contact">✉️ goodhope.sacco@gmail.com</a></li>
+        <li><a href="#contact">🏦 Stanbic Bank Moyo</a></li>
+        <li><a href="#contact">📅 Mon–Fri 8AM–5PM</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 GOOD HOPE Savings and Credit Cooperative Society Limited. All rights reserved.</p>
+    <div class="footer-social">
+      <div class="social-btn" title="WhatsApp">💬</div>
+      <div class="social-btn" title="Facebook">f</div>
+      <div class="social-btn" title="Email">✉</div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Message received! We'll be in touch soon.</div>
+
+<script>
+  // NAV scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Form submission
+  function handleSubmit() {
+    const name = document.getElementById('f_name').value.trim();
+    const phone = document.getElementById('f_phone').value.trim();
+    const interest = document.getElementById('f_interest').value;
+
+    if (!name || !phone) {
+      alert('Please enter your name and phone number.');
+      return;
+    }
+
+    // Show toast
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3800);
+
+    // Reset
+    document.getElementById('f_name').value = '';
+    document.getElementById('f_phone').value = '';
+    document.getElementById('f_interest').value = '';
+    document.getElementById('f_message').value = '';
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 74;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
